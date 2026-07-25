@@ -1,0 +1,101 @@
+/* System Style*/
+
+body {
+    font-family: 'segoe UI', sans-serif;
+    line-height: 1.6;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #3399;
+
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+nav button {
+    padding: 8px 16px;
+    margin-left: 10px;
+    background: #2c3e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/*  FORM  */
+
+fieldset {
+    border: 1px solid #dee;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-weight: bold;
+    padding: o 10px;
+}
+
+input,
+textarea {
+    width: 100px;
+    padding: 8px;
+    margin: 5px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button[type="submit"] {
+    background: #27ae61;
+    color: white;
+}
+
+
+/*  table */
+
+
+
+table {
+    width: 100px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddff;
+}
+
+
+tr:hover {
+    background: #f555;
+}
+
+
+/* ai summary */
+
+#ai-summary {
+    Position: fixed;
+    Top: 50%;
+    Left: 50%;
+    Transform: translate(-50%, -50%);
+    Background: white;
+    Padding: 20px;
+    Border-radius: 5px;
+    Box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    width: 80%;
+    max-width: 600px;
+}
