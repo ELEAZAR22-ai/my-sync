@@ -1,105 +1,117 @@
-
+// src/components/CaseForm.js
 import React, { useState } from 'react';
+import './CaseForm.css';
 
-function CaseForm({ onSubmit, onCancel }) {
+function CaseForm({ setView }) {
+    // State to manage form inputs
     const [formData, setFormData] = useState({
-        diagnosis: '',
         patientId: '',
         procedure: '',
-        complications: '',
-        images: null
+        surgeon: '',
+        date: '',
+        notes: ''
     });
 
+    // Handle input changes dynamically
     const handleChange = (e) => {
-        const { name, value, files } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: files ? files[0] : value
-        }));
+        setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
+    // Handle form submission
     const handleSubmit = (e) => {
         e.preventDefault();
-        const newCase = {
-            id: `C-${String(Date.now()).slice(-4)}`,
-            ...formData,
-            status: 'Pre-Op',
-            createdAt: new Date().toISOString()
-        };
-        onSubmit(newCase);
-    }
+        // Future Phase 1: This is where we will add the fetch() call to your PHP backend
+        console.log('Preparing to save new clinical record:', formData);
+        alert('Surgical record saved successfully!');
+
+        // Route back to dashboard after saving
+        setView('dashboard');
+    };
 
     return (
-        <div className="form-container">
-            <form onSubmit={handleSubmit}>
-                <h2>New Surgical Case</h2>
+        <div className="case-form-wrapper">
+            <div className="form-header">
+                <h2>Log New Surgery</h2>
+                <p>Enter patient and procedure details. Automated AI summarization will be enabled in Phase 2.</p>
+            </div>
 
-                <fieldset>
-                    <legend>Pre-Operative</legend>
-                    <label>
-                        Diagnosis:
-                        <input
-                            type="text"
-                            name="diagnosis"
-                            value={formData.diagnosis}
-                            onChange={handleChange}
-                            required
-                        />
-                    </label>
-                    <label>
-                        Patient ID:
-                        <input
-                            type="text"
-                            name="patientId"
-                            value={formData.patientId}
-                            onChange={handleChange}
-                            required
-                        />
-                    </label>
-                </fieldset>
+            <div className="glass-card">
+                <form onSubmit={handleSubmit} className="clinical-form">
 
-                <fieldset>
-                    <legend>Intra-Operative</legend>
-                    <label>
-                        Procedure:
-                        <input
-                            type="text"
-                            name="procedure"
-                            value={formData.procedure}
-                            onChange={handleChange}
-                            required
-                        />
-                    </label>
-                    <label>
-                        Upload Images:
-                        <input
-                            type="file"
-                            name="images"
-                            accept="image/,video/"
-                            onChange={handleChange}
-                        />
-                    </label>
-                </fieldset>
+                    {/* Responsive Grid for structured data */}
+                    <div className="form-grid">
+                        <div className="input-group">
+                            <label>Patient ID</label>
+                            <input
+                                type="text"
+                                name="patientId"
+                                value={formData.patientId}
+                                onChange={handleChange}
+                                required
+                                placeholder="e.g. PT-10023"
+                            />
+                        </div>
 
-                <fieldset>
-                    <legend>Post-Operative</legend>
-                    <label>
-                        Complications:
+                        <div className="input-group">
+                            <label>Procedure Type</label>
+                            <input
+                                type="text"
+                                name="procedure"
+                                value={formData.procedure}
+                                onChange={handleChange}
+                                required
+                                placeholder="e.g. Appendectomy"
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label>Lead Surgeon</label>
+                            <input
+                                type="text"
+                                name="surgeon"
+                                value={formData.surgeon}
+                                onChange={handleChange}
+                                required
+                                placeholder="Dr. Lastname"
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label>Date of Surgery</label>
+                            <input
+                                type="date"
+                                name="date"
+                                value={formData.date}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    {/* Full width area for detailed clinical notes */}
+                    <div className="input-group full-width">
+                        <label>Clinical Notes (Pre-op & Intra-op)</label>
                         <textarea
-                            name="complications"
-                            value={formData.complications}
+                            name="notes"
+                            value={formData.notes}
                             onChange={handleChange}
-                        />
-                    </label>
-                </fieldset>
+                            rows="6"
+                            placeholder="Enter surgical observations, complications, or initial post-op status..."
+                        ></textarea>
+                    </div>
 
-                <div className="form-actions">
-                    <button type="submit">Save Case</button>
-                    <button type="button" onClick={onCancel}>Cancel</button>
-                </div>
-            </form>
+                    <div className="form-actions">
+                        <button type="button" className="btn-secondary" onClick={() => setView('dashboard')}>
+                            Cancel
+                        </button>
+                        <button type="submit" className="btn-primary">
+                            Save Record
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
-
 }
+
 export default CaseForm;

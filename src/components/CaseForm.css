@@ -1,0 +1,99 @@
+/* src/components/CaseForm.css */
+.case-form-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.form-header {
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    color: #005c97;
+    /* Deep Blue */
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.form-header p {
+    color: var(--text-light);
+}
+
+.clinical-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Two-column layout that automatically adjusts on smaller screens */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #005c97;
+}
+
+.input-group input,
+.input-group textarea {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 92, 151, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Cyan accent focus state */
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #11998e;
+    box-shadow: 0 0 0 3px rgba(17, 153, 142, 0.1);
+}
+
+.input-group textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 10px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid #bdc3c7;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-main);
+    border-color: var(--text-light);
+}

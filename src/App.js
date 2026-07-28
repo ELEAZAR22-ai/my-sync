@@ -1,41 +1,44 @@
+// src/App.js
 import React, { useState } from 'react';
+import CaseTable from './components/CaseTable';
+import './App.css';
 import Header from './components/Header';
-import CaseForm from './components/CaseForm';
 import Dashboard from './components/Dashboard';
-import AISummary from './components/AISummary';
-import './index.css';
+import CaseForm from './components/CaseForm';
+import Login from './components/Login'; // New import
+
+
 
 function App() {
-  const [showForm, setShowForm] = useState(false);
-  const [showSummary, setShowSummary] = useState(false);
-  const [cases, setCases] = useState([]);
-  const [currentCase, setCurrentCase] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userRole, setUserRole] = useState('');
+  const [currentView, setCurrentView] = useState('dashboard');
 
-  const addCase = (newCase) => {
-    setCases([...cases, newCase]);
-    setCurrentCase(newCase);
-    setShowSummary(true);
-  };
+  if (!isAuthenticated) {
+    // Renders the new Login component and passes state handlers
+    return (
+      <Login onLogin={(role) => {
+        setUserRole(role);
+        setIsAuthenticated(true);
+      }} />
+    );
+  }
 
   return (
-    <div className="app">
-      <Header onNewCase={() => setShowForm(true)} />
-
-      {showForm && (
-        <CaseForm
-          onCancel={() => setShowForm(false)}
-          onSubmit={addCase}
-        />
-      )}
-
-      <Dashboard cases={cases} />
-
-      {showSummary && currentCase && (
-        <AISummary
-          surgicalCase={currentCase}
-          onClose={() => setShowSummary(false)}
-        />
-      )}
+    <div className="app-container">
+      <Header
+        setView={setCurrentView}
+        userRole={userRole}
+        onLogout={() => {
+          setIsAuthenticated(false);
+          setUserRole('');
+        }}
+      />
+      <main className="main-content">
+        {currentView === 'dashboard' && <Dashboard setView={setCurrentView} />}
+        {currentView === 'newCase' && <CaseForm setView={setCurrentView} />}
+        {currentView === 'records' && <CaseTable />}
+      </main>
     </div>
   );
 }

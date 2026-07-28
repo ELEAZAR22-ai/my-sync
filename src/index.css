@@ -1,46 +1,51 @@
-/* Copy all CSS from the vanilla version and add: */
-
-.app {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
+/* src/index.css */
+:root {
+  --primary-gradient: linear-gradient(135deg, #005c97 0%, #363795 100%);
+  --secondary-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  --bg-gradient: linear-gradient(135deg, #f4f7f6 0%, #e0eaf5 100%);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --text-main: #2c3e50;
+  --text-light: #7f8c8d;
 }
 
-.form-container {
-  position: relative;
-  z-index: 10;
-  background: rgb(255, 255, 255);
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  margin-bottom: 30px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-.form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
+body {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-.ai-summary-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+/* Base Glassmorphism Card Style for your components */
+.glass-card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  padding: 24px;
 }
 
-.ai-summary-content {
-  background: rgb(255, 255, 255);
-  padding: 30px;
+/* Gradient Buttons */
+.btn-primary {
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  padding: 12px 24px;
   border-radius: 8px;
-  max-width: 600px;
-  width: 90%;
-  max-height: 80vh;
-  overflow-y: auto;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 92, 151, 0.4);
 }

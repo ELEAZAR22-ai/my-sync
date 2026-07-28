@@ -1,0 +1,88 @@
+/* src/components/CaseTable.css */
+.case-table-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.table-header-section h2 {
+    color: #005c97;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.table-header-section p {
+    color: var(--text-light);
+}
+
+.full-table-card {
+    padding: 30px;
+}
+
+/* Controls Layout */
+.table-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 92, 151, 0.2);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.status-filter {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 92, 151, 0.2);
+    font-size: 1rem;
+    outline: none;
+    background: white;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+.search-input:focus,
+.status-filter:focus {
+    border-color: #11998e;
+    box-shadow: 0 0 0 3px rgba(17, 153, 142, 0.1);
+}
+
+/* Table Enhancements */
+.font-bold {
+    font-weight: bold;
+    color: #005c97;
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: #11998e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-text:hover {
+    color: #0d7a71;
+    text-decoration: underline;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px !important;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+.badge-default {
+    background: rgba(127, 140, 141, 0.15);
+    color: #7f8c8d;
+}

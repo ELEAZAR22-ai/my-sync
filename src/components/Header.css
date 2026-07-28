@@ -1,0 +1,92 @@
+/* src/components/Header.css */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    margin: 20px 5%;
+    border-radius: 12px;
+    border-top: 4px solid #11998e;
+    /* Cyan accent */
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-icon {
+    font-size: 2rem;
+}
+
+.header-brand h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.header-brand span {
+    color: #005c97;
+    /* Deep blue */
+    font-weight: 300;
+}
+
+.header-nav {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.nav-btn:hover {
+    background: rgba(0, 92, 151, 0.1);
+}
+
+.nav-btn.highlight {
+    background: rgba(17, 153, 142, 0.15);
+    color: #0d7a71;
+    border: 1px solid rgba(17, 153, 142, 0.3);
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.role-indicator {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: #e74c3c;
+    color: white;
+}
