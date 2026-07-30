@@ -1,35 +1,58 @@
 // src/components/Dashboard.jsx
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './Dashboard.css';
 
 function Dashboard({ setView }) {
+    const [cases, setCases] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchDashboardData = async () => {
+            try {
+                // UPDATE THIS URL to match your exact local PHP server path
+                const response = await fetch('http://localhost/api/fetch_cases.php');
+                const data = await response.json();
+
+                if (!data.error) {
+                    setCases(data);
+                }
+            } catch (error) {
+                console.error("Dashboard DB Connection Error:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        fetchDashboardData();
+    }, []);
+
+    // Dynamically calculate stats based on real database records
+    const totalSurgeries = cases.length;
+    const pendingFollowUps = cases.filter(c => c.status === 'Follow-up Due').length;
+    const activeInWard = cases.filter(c => c.status === 'In Ward').length;
+
     return (
         <div className="dashboard-wrapper">
             <div className="dashboard-header">
                 <h2>Clinical Overview</h2>
-                <p>Monitor daily surgical metrics, active reminders, and patient recovery status.</p>
+                <p>Live metrics and recent surgical records from the database.</p>
             </div>
 
-            {/* Top Level Statistics Grid */}
             <div className="stats-grid">
                 <div className="glass-card stat-card">
                     <h3>Total Surgeries</h3>
-                    <p className="stat-number">124</p>
-                    <span className="trend positive">↑ 8% this month</span>
+                    <p className="stat-number">{isLoading ? '...' : totalSurgeries}</p>
                 </div>
                 <div className="glass-card stat-card">
                     <h3>Pending Follow-ups</h3>
-                    <p className="stat-number alert">12</p>
-                    <span className="trend negative">Requires attention</span>
+                    <p className="stat-number alert">{isLoading ? '...' : pendingFollowUps}</p>
                 </div>
                 <div className="glass-card stat-card">
-                    <h3>Active Reminders</h3>
-                    <p className="stat-number">28</p>
-                    <span className="trend neutral">On schedule</span>
+                    <h3>Active In Ward</h3>
+                    <p className="stat-number">{isLoading ? '...' : activeInWard}</p>
                 </div>
             </div>
 
-            {/* Recent Cases Data Table */}
             <div className="glass-card table-card">
                 <div className="card-header">
                     <h3>Recent Surgical Records</h3>
@@ -50,28 +73,21 @@ function Dashboard({ setView }) {
                             </tr>
                         </thead>
                         <tbody>
-                            {/* Mock Data - Will be replaced by PHP/MySQL fetch later */}
-                            <tr>
-                                <td>PT-40291</td>
-                                <td>Appendectomy</td>
-                                <td>Dr. Smith</td>
-                                <td>2026-07-26</td>
-                                <td><span className="badge badge-success">Discharged</span></td>
-                            </tr>
-                            <tr>
-                                <td>PT-50112</td>
-                                <td>Cholecystectomy</td>
-                                <td>Dr. Adams</td>
-                                <td>2026-07-25</td>
-                                <td><span className="badge badge-warning">In Ward</span></td>
-                            </tr>
-                            <tr>
-                                <td>PT-89221</td>
-                                <td>Hernia Repair</td>
-                                <td>Dr. Smith</td>
-                                <td>2026-07-24</td>
-                                <td><span className="badge badge-info">Follow-up Due</span></td>
-                            </tr>
+                            {isLoading ? (
+                                <tr><td colSpan="5" style={{ textAlign: 'center' }}>Loading records...</td></tr>
+                            ) : cases.length > 0 ? (
+                                cases.slice(0, 5).map((c, index) => ( // Only show the 5 most recent
+                                    <tr key={index}>
+                                        <td>{c.id}</td>
+                                        <td>{c.procedure}</td>
+                                        <td>{c.surgeon}</td>
+                                        <td>{c.date}</td>
+                                        <td><span className={`badge badge-${c.status === 'Discharged' ? 'success' : c.status === 'In Ward' ? 'warning' : 'info'}`}>{c.status}</span></td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr><td colSpan="5" style={{ textAlign: 'center' }}>No records found in the database.</td></tr>
+                            )}
                         </tbody>
                     </table>
                 </div>
